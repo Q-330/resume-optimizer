@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>简历智优化 - 让HR一眼看上你</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #4F46E5;
+      --primary-light: #818CF8;
+      --bg: #F9FAFB;
+      --card: #FFFFFF;
+      --text: #111827;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+      --success: #10B981;
+      --warning: #F59E0B;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+      padding-bottom: 100px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 24px 0 16px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: '';
+      width: 4px;
+      height: 16px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* Input */
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      resize: none;
+      transition: border-color 0.2s;
+      min-height: 100px;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea::placeholder {
+      color: #9CA3AF;
+    }
+
+    /* File Upload */
+    .upload-area {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .upload-area:hover {
+      border-color: var(--primary);
+      background: rgba(79, 70, 229, 0.02);
+    }
+
+    .upload-area.dragover {
+      border-color: var(--primary);
+      background: rgba(79, 70, 229, 0.05);
+    }
+
+    .upload-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .upload-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .upload-text span {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .file-info {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(79, 70, 229, 0.05);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .file-info.show {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-remove {
+      color: #EF4444;
+      cursor: pointer;
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Loading */
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .loading.show {
+      display: block;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Result */
+    .result {
+      display: none;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .score-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .score-value {
+      font-size: 48px;
+      font-weight: 800;
+    }
+
+    .score-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .keyword {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .result-section {
+      margin-bottom: 16px;
+    }
+
+    .result-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .result-content {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .suggestion-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px;
+      background: var(--bg);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .suggestion-icon {
+      color: var(--success);
+      flex-shrink: 0;
+    }
+
+    /* Tips */
+    .tips {
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .tips-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #B45309;
+      margin-bottom: 8px;
+    }
+
+    .tips-item {
+      font-size: 12px;
+      color: #92400E;
+      margin-bottom: 4px;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .tips-item::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+    }
+
+    /* Usage */
+    .usage-info {
+      text-align: center;
+      padding: 12px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .usage-count {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Error */
+    .error {
+      display: none;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+      color: #DC2626;
+      font-size: 13px;
+    }
+
+    .error.show {
+      display: block;
+    }
+
+    /* Copy Button */
+    .copy-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">简历智优化</div>
+      <div class="subtitle">上传简历 + 岗位JD → 智能优化 → 提升面试率</div>
+    </div>
+
+    <!-- Input Section -->
+    <div id="inputSection">
+      <!-- JD Input -->
+      <div class="card">
+        <div class="card-title">目标岗位JD</div>
+        <div class="input-group">
+          <textarea 
+            id="jdInput" 
+            placeholder="粘贴目标岗位的招聘要求，比如：
+岗位职责：
+1. 负责产品需求分析
+2. 跨部门协调推进项目
+3. 数据分析和用户调研
+
+任职要求：
+1. 本科及以上学历
+2. 3年以上产品经验
+3. 熟练使用Axure等工具"
+            rows="5"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Resume Input -->
+      <div class="card">
+        <div class="card-title">你的简历</div>
+        <div class="tips">
+          <div class="tips-title">💡 小技巧</div>
+          <div class="tips-item">粘贴简历文本效果最佳</div>
+          <div class="tips-item">上传图片支持OCR识别</div>
+          <div class="tips-item">简历越详细，优化越精准</div>
+        </div>
+        <div class="input-group">
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📄</div>
+            <div class="upload-text">
+              <span>点击上传</span>简历文件<br>
+              或拖拽文件到此处
+            </div>
+          </div>
+          <input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx" hidden>
+          <div class="file-info" id="fileInfo">
+            <span>📎</span>
+            <span class="file-name" id="fileName"></span>
+            <span class="file-remove" id="fileRemove">✕</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <div class="input-label">或直接粘贴简历内容：</div>
+          <textarea 
+            id="resumeInput" 
+            placeholder="粘贴你的简历内容，包括：
+个人信息、教育背景、工作经历、项目经验、技能证书等"
+            rows="6"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Usage Info -->
+      <div class="usage-info">
+        今日剩余免费次数：<span class="usage-count" id="usageCount">3</span> 次
+      </div>
+
+      <!-- Error Message -->
+      <div class="error" id="errorMsg"></div>
+
+      <!-- Submit Button -->
+      <button class="btn btn-primary" id="submitBtn" onclick="handleSubmit()">
+        开始优化简历 ✨
+      </button>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div class="loading-text">AI正在分析简历...</div>
+      <div class="loading-text" style="margin-top: 8px; font-size: 12px;">预计需要10-20秒</div>
+    </div>
+
+    <!-- Result -->
+    <div class="result" id="resultSection">
+      <div class="card">
+        <div class="score-card">
+          <div class="score-label">简历与岗位匹配度</div>
+          <div class="score-value" id="scoreValue">0</div>
+          <div class="keywords" id="keywordsList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-section">
+          <div class="result-label">📝 优化后的简历</div>
+          <div class="result-content" id="optimizedResume"></div>
+          <button class="copy-btn" onclick="copyToClipboard()">📋 复制简历</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-section">
+          <div class="result-label">💡 优化建议</div>
+          <div id="suggestionsList"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="resetForm()" style="margin-top: 16px;">
+        继续优化其他简历 🔄
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let selectedFile = null;
+    let usageCount = parseInt(localStorage.getItem('resume_usage') || '3');
+    let lastResetDate = localStorage.getItem('resume_usage_date') || '';
+
+    // Check daily reset
+    const today = new Date().toDateString();
+    if (lastResetDate !== today) {
+      usageCount = 3;
+      localStorage.setItem('resume_usage', '3');
+      localStorage.setItem('resume_usage_date', today);
+    }
+
+    // Update usage display
+    document.getElementById('usageCount').textContent = usageCount;
+
+    // File Upload
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const fileInfo = document.getElementById('fileInfo');
+    const fileName = document.getElementById('fileName');
+    const fileRemove = document.getElementById('fileRemove');
+
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        handleFileSelect(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) {
+        handleFileSelect(e.target.files[0]);
+      }
+    });
+
+    fileRemove.addEventListener('click', () => {
+      selectedFile = null;
+      fileInput.value = '';
+      fileInfo.classList.remove('show');
+    });
+
+    function handleFileSelect(file) {
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf', 
+                           'application/msword', 
+                           'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      if (!allowedTypes.includes(file.type)) {
+        showError('请上传图片、PDF或Word文件');
+        return;
+      }
+      selectedFile = file;
+      fileName.textContent = file.name;
+      fileInfo.classList.add('show');
+      hideError();
+    }
+
+    // Error handling
+    function showError(msg) {
+      const errorEl = document.getElementById('errorMsg');
+      errorEl.textContent = msg;
+      errorEl.classList.add('show');
+    }
+
+    function hideError() {
+      document.getElementById('errorMsg').classList.remove('show');
+    }
+
+    // Submit
+    async function handleSubmit() {
+      hideError();
+
+      const jd = document.getElementById('jdInput').value.trim();
+      const resumeText = document.getElementById('resumeInput').value.trim();
+
+      if (!jd) {
+        showError('请输入目标岗位JD');
+        return;
+      }
+
+      if (!resumeText && !selectedFile) {
+        showError('请上传简历文件或粘贴简历内容');
+        return;
+      }
+
+      if (usageCount <= 0) {
+        showError('今日免费次数已用完，请明天再来或联系我们开通会员');
+        return;
+      }
+
+      // Show loading
+      document.getElementById('inputSection').style.display = 'none';
+      document.getElementById('loading').classList.add('show');
+
+      try {
+        const formData = new FormData();
+        formData.append('jd', jd);
+        formData.append('resumeText', resumeText);
+        if (selectedFile) {
+          formData.append('resumeFile', selectedFile);
+        }
+
+        const response = await fetch('/api/optimize', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || '优化失败，请重试');
+        }
+
+        // Success - update usage
+        usageCount--;
+        localStorage.setItem('resume_usage', usageCount.toString());
+        document.getElementById('usageCount').textContent = usageCount;
+
+        // Show result
+        showResult(result.data);
+
+      } catch (error) {
+        document.getElementById('loading').classList.remove('show');
+        document.getElementById('inputSection').style.display = 'block';
+        showError(error.message);
+      }
+    }
+
+    function showResult(data) {
+      document.getElementById('loading').classList.remove('show');
+      document.getElementById('resultSection').classList.add('show');
+
+      // Score
+      document.getElementById('scoreValue').textContent = data.score + '%';
+
+      // Keywords
+      const keywordsHtml = data.keywords.map(k => `<span class="keyword">${k}</span>`).join('');
+      document.getElementById('keywordsList').innerHTML = keywordsHtml;
+
+      // Optimized resume
+      document.getElementById('optimizedResume').textContent = data.optimized;
+
+      // Suggestions
+      const suggestionsHtml = data.suggestions.map(s => `
+        <div class="suggestion-item">
+          <span class="suggestion-icon">✓</span>
+          <span>${s}</span>
+        </div>
+      `).join('');
+      document.getElementById('suggestionsList').innerHTML = suggestionsHtml;
+    }
+
+    function copyToClipboard() {
+      const text = document.getElementById('optimizedResume').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('简历已复制到剪贴板');
+      });
+    }
+
+    function resetForm() {
+      document.getElementById('resultSection').classList.remove('show');
+      document.getElementById('inputSection').style.display = 'block';
+      document.getElementById('jdInput').value = '';
+      document.getElementById('resumeInput').value = '';
+      selectedFile = null;
+      fileInput.value = '';
+      fileInfo.classList.remove('show');
+    }
+  </script>
+</body>
+</html>
