@@ -555,7 +555,7 @@
       margin-bottom: 24px;
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
   <div class="container">
@@ -875,6 +875,8 @@
     }
 
     // ============ 登录弹窗 ============
+    let QRCodeLoaded = false;
+
     function isMobile() {
       return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     }
@@ -882,6 +884,17 @@
     async function showLoginModal() {
       document.getElementById('loginModal').classList.add('show');
       document.getElementById('qrCode').innerHTML = '<div style="padding: 20px;">加载中...</div>';
+
+      // 检查 QRCode 库是否加载
+      if (typeof QRCode === 'undefined') {
+        document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; color: #F59E0B;">正在加载二维码组件...</div>';
+        // 等待最多 3 秒
+        await new Promise(r => setTimeout(r, 3000));
+        if (typeof QRCode === 'undefined') {
+          document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; color: #EF4444;">加载失败，请刷新重试</div>';
+          return;
+        }
+      }
 
       try {
         const res = await fetch(`${API_BASE}/api/auth/wechat/qr`);
@@ -892,7 +905,7 @@
           return;
         }
 
-        // 手机端：直接跳转微信授权（不用扫码）
+        // 手机端：直接跳转微信授权
         if (isMobile()) {
           window.location.href = data.qrUrl;
           return;
@@ -900,15 +913,29 @@
 
         // PC端：显示二维码
         document.getElementById('qrCode').innerHTML = '';
-        QRCode.toCanvas(document.getElementById('qrCode'), data.qrUrl, {
-          width: 180,
-          margin: 1,
-          color: { dark: '#000000', light: '#FFFFFF' }
-        }, (err) => {
-          if (err) {
-            document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; color: #EF4444;">生成二维码失败</div>';
-          }
-        });
+        try {
+          new QRCode(document.getElementById('qrCode'), {
+            text: data.qrUrl,
+            width: 180,
+            height: 180,
+            colorDark: '#000000',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (qrErr) {
+          // 二维码生成失败，显示链接
+          document.getElementById('qrCode').innerHTML = `
+            <div style="padding: 10px; text-align: center;">
+              <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">二维码加载失败</div>
+              <div style="font-size: 11px; color: var(--primary); word-break: break-all; padding: 8px; background: #f3f4f6; border-radius: 6px; max-height: 120px; overflow-y: auto;">
+                ${data.qrUrl}
+              </div>
+              <button onclick="copyToClipboard('${data.qrUrl}')" style="margin-top: 8px; background: var(--primary); color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer;">
+                复制链接
+              </button>
+            </div>
+          `;
+        }
 
         // 显示提示
         const tipEl = document.createElement('div');
@@ -919,30 +946,16 @@
         // 轮询登录状态
         pollLoginStatus(data.state);
       } catch (err) {
-        document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; color: #EF4444;">加载失败，请刷新重试</div>';
+        document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; color: #EF4444;">加载失败，请检查网络后刷新重试</div>';
       }
     }
 
-    let pollTimer = null;
-    function pollLoginStatus(state) {
-      if (!document.getElementById('loginModal').classList.contains('show')) return;
-
-      // 检查URL是否已经有token（微信回调后redirect到本页）
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('wechat_success') === 'true') {
-        const token = params.get('token');
-        if (token) {
-          authToken = token;
-          localStorage.setItem('resume_token', token);
-          window.history.replaceState({}, '', window.location.pathname);
-          closeLoginModal();
-          checkAuth();
-        }
-        return;
-      }
-
-      // 继续轮询
-      pollTimer = setTimeout(() => pollLoginStatus(state), 2000);
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert('链接已复制，请在微信中打开');
+      }).catch(() => {
+        prompt('请复制以下链接：', text);
+      });
     }
 
     function closeLoginModal() {
