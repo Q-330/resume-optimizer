@@ -5,11 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>简历智优化 - 让HR一眼看上你</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
       --primary: #4F46E5;
@@ -21,6 +17,7 @@
       --border: #E5E7EB;
       --success: #10B981;
       --warning: #F59E0B;
+      --wechat: #07C160;
     }
 
     body {
@@ -59,6 +56,82 @@
       margin-top: 4px;
     }
 
+    /* User Bar */
+    .user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .user-status {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .vip-badge {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .usage-display {
+      text-align: right;
+    }
+
+    .usage-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .usage-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .usage-value.low {
+      color: #EF4444;
+    }
+
     /* Card */
     .card {
       background: var(--card);
@@ -86,9 +159,7 @@
     }
 
     /* Input */
-    .input-group {
-      margin-bottom: 12px;
-    }
+    .input-group { margin-bottom: 12px; }
 
     .input-label {
       font-size: 13px;
@@ -106,16 +177,11 @@
       resize: none;
       transition: border-color 0.2s;
       min-height: 100px;
+      font-family: inherit;
     }
 
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    textarea::placeholder {
-      color: #9CA3AF;
-    }
+    textarea:focus { outline: none; border-color: var(--primary); }
+    textarea::placeholder { color: #9CA3AF; }
 
     /* File Upload */
     .upload-area {
@@ -132,25 +198,9 @@
       background: rgba(79, 70, 229, 0.02);
     }
 
-    .upload-area.dragover {
-      border-color: var(--primary);
-      background: rgba(79, 70, 229, 0.05);
-    }
-
-    .upload-icon {
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-
-    .upload-text {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .upload-text span {
-      color: var(--primary);
-      font-weight: 500;
-    }
+    .upload-icon { font-size: 32px; margin-bottom: 8px; }
+    .upload-text { font-size: 14px; color: var(--text-secondary); }
+    .upload-text span { color: var(--primary); font-weight: 500; }
 
     .file-info {
       display: none;
@@ -161,23 +211,9 @@
       font-size: 13px;
     }
 
-    .file-info.show {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .file-name {
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .file-remove {
-      color: #EF4444;
-      cursor: pointer;
-    }
+    .file-info.show { display: flex; align-items: center; gap: 8px; }
+    .file-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-remove { color: #EF4444; cursor: pointer; }
 
     /* Button */
     .btn {
@@ -201,11 +237,18 @@
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-wechat {
+      background: var(--wechat);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
+
+    .btn-wechat:hover { background: #06AD56; }
 
     /* Loading */
     .loading {
@@ -214,9 +257,7 @@
       padding: 40px;
     }
 
-    .loading.show {
-      display: block;
-    }
+    .loading.show { display: block; }
 
     .spinner {
       width: 40px;
@@ -228,23 +269,13 @@
       margin: 0 auto 16px;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .loading-text {
-      color: var(--text-secondary);
-      font-size: 14px;
-    }
+    .loading-text { color: var(--text-secondary); font-size: 14px; }
 
     /* Result */
-    .result {
-      display: none;
-    }
-
-    .result.show {
-      display: block;
-    }
+    .result { display: none; }
+    .result.show { display: block; }
 
     .score-card {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
@@ -255,15 +286,8 @@
       text-align: center;
     }
 
-    .score-value {
-      font-size: 48px;
-      font-weight: 800;
-    }
-
-    .score-label {
-      font-size: 14px;
-      opacity: 0.9;
-    }
+    .score-value { font-size: 48px; font-weight: 800; }
+    .score-label { font-size: 14px; opacity: 0.9; }
 
     .keywords {
       display: flex;
@@ -279,9 +303,7 @@
       font-size: 12px;
     }
 
-    .result-section {
-      margin-bottom: 16px;
-    }
+    .result-section { margin-bottom: 16px; }
 
     .result-label {
       font-size: 13px;
@@ -310,10 +332,7 @@
       font-size: 13px;
     }
 
-    .suggestion-icon {
-      color: var(--success);
-      flex-shrink: 0;
-    }
+    .suggestion-icon { color: var(--success); flex-shrink: 0; }
 
     /* Tips */
     .tips {
@@ -344,19 +363,6 @@
       left: 0;
     }
 
-    /* Usage */
-    .usage-info {
-      text-align: center;
-      padding: 12px;
-      color: var(--text-secondary);
-      font-size: 13px;
-    }
-
-    .usage-count {
-      color: var(--primary);
-      font-weight: 600;
-    }
-
     /* Error */
     .error {
       display: none;
@@ -369,8 +375,12 @@
       font-size: 13px;
     }
 
-    .error.show {
-      display: block;
+    .error.show { display: block; }
+
+    .error.pay {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border-color: #F59E0B;
+      color: #92400E;
     }
 
     /* Copy Button */
@@ -385,8 +395,155 @@
       margin-top: 8px;
     }
 
-    .copy-btn:hover {
-      background: var(--primary-light);
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .qr-container {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .qr-code {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+      background: #EEE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .qr-code img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-tip {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { background: var(--bg); }
+
+    /* Pay Modal */
+    .pay-options {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pay-option {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pay-option:hover { border-color: var(--primary); }
+    .pay-option.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.05); }
+
+    .pay-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .pay-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Guest State */
+    .guest-tip {
+      background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .guest-tip-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .guest-tip-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    /* Login Prompt */
+    .login-prompt {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .login-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .login-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .login-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
     }
   </style>
 </head>
@@ -398,14 +555,51 @@
       <div class="subtitle">上传简历 + 岗位JD → 智能优化 → 提升面试率</div>
     </div>
 
+    <!-- User Bar (shown when logged in) -->
+    <div class="user-bar" id="userBar" style="display: none;">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">?</div>
+        <div>
+          <div class="user-name" id="userName">加载中...</div>
+          <div class="user-status">
+            今日剩余
+            <span id="vipBadge" class="vip-badge" style="display: none;">VIP</span>
+          </div>
+        </div>
+      </div>
+      <div class="usage-display">
+        <div class="usage-label">免费次数</div>
+        <div class="usage-value" id="usageCount">3</div>
+      </div>
+    </div>
+
+    <!-- Guest Tip (shown when not logged in) -->
+    <div class="guest-tip" id="guestTip">
+      <div class="guest-tip-title">👋 登录后使用更流畅</div>
+      <div class="guest-tip-text">微信一键登录，同步使用记录，随时查看历史优化</div>
+      <button class="btn btn-wechat" onclick="showLoginModal()" style="max-width: 200px; margin: 0 auto;">
+        <span>微信</span> 登录
+      </button>
+    </div>
+
+    <!-- Login Prompt (if guest wants to use) -->
+    <div class="login-prompt" id="loginPrompt" style="display: none;">
+      <div class="login-icon">🔐</div>
+      <div class="login-title">请先登录</div>
+      <div class="login-desc">登录后可免费使用3次/天<br>次数用完可付费继续使用</div>
+      <button class="btn btn-wechat" onclick="showLoginModal()" style="max-width: 200px;">
+        <span>微信</span> 扫码登录
+      </button>
+    </div>
+
     <!-- Input Section -->
-    <div id="inputSection">
+    <div id="inputSection" style="display: none;">
       <!-- JD Input -->
       <div class="card">
         <div class="card-title">目标岗位JD</div>
         <div class="input-group">
-          <textarea 
-            id="jdInput" 
+          <textarea
+            id="jdInput"
             placeholder="粘贴目标岗位的招聘要求，比如：
 岗位职责：
 1. 负责产品需求分析
@@ -447,8 +641,8 @@
         </div>
         <div class="input-group">
           <div class="input-label">或直接粘贴简历内容：</div>
-          <textarea 
-            id="resumeInput" 
+          <textarea
+            id="resumeInput"
             placeholder="粘贴你的简历内容，包括：
 个人信息、教育背景、工作经历、项目经验、技能证书等"
             rows="6"
@@ -457,8 +651,13 @@
       </div>
 
       <!-- Usage Info -->
-      <div class="usage-info">
-        今日剩余免费次数：<span class="usage-count" id="usageCount">3</span> 次
+      <div class="usage-info" style="background: white; border-radius: 10px; padding: 12px; margin-bottom: 16px;">
+        <span id="usageText">今日剩余免费次数：</span>
+        <span class="usage-count" id="usageDisplay" style="color: var(--primary); font-weight: 600;">3</span>
+        <span>次</span>
+        <button onclick="showPayModal()" style="margin-left: 12px; background: var(--warning); color: white; border: none; padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;">
+          充值次数
+        </button>
       </div>
 
       <!-- Error Message -->
@@ -508,79 +707,349 @@
     </div>
   </div>
 
-  <script>
-    // State
-    let selectedFile = null;
-    let usageCount = parseInt(localStorage.getItem('resume_usage') || '3');
-    let lastResetDate = localStorage.getItem('resume_usage_date') || '';
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <div class="modal-title">微信扫码登录</div>
+      <div class="modal-desc">使用微信扫描下方二维码完成登录</div>
+      <div class="qr-container">
+        <div class="qr-code" id="qrCode">
+          <div style="padding: 20px; text-align: center; color: var(--text-secondary);">
+            加载中...
+          </div>
+        </div>
+        <div class="qr-tip">打开微信 → 扫一扫 → 确认登录</div>
+      </div>
+      <button class="modal-close" onclick="closeLoginModal()">取消</button>
+    </div>
+  </div>
 
-    // Check daily reset
-    const today = new Date().toDateString();
-    if (lastResetDate !== today) {
-      usageCount = 3;
-      localStorage.setItem('resume_usage', '3');
-      localStorage.setItem('resume_usage_date', today);
+  <!-- Pay Modal -->
+  <div class="modal-overlay" id="payModal">
+    <div class="modal">
+      <div class="modal-title">充值次数</div>
+      <div class="modal-desc">微信支付，安全便捷</div>
+      <div class="pay-options">
+        <div class="pay-option selected" onclick="selectPayOption(this)">
+          <div class="pay-price">¥10</div>
+          <div class="pay-desc">3次优化次数</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="startPay()">
+        微信支付 ¥10
+      </button>
+      <button class="modal-close" onclick="closePayModal()" style="margin-top: 8px;">
+        取消
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ============ 全局状态 ============
+    const API_BASE = '';
+    let currentUser = null;
+    let authToken = localStorage.getItem('resume_token') || null;
+    let selectedFile = null;
+
+    // ============ 初始化 ============
+    document.addEventListener('DOMContentLoaded', () => {
+      // 检查URL中的微信登录回调
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('wechat_success') === 'true') {
+        authToken = params.get('token');
+        if (authToken) {
+          localStorage.setItem('resume_token', authToken);
+        }
+        // 清除URL参数
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+
+      // 检查登录状态
+      checkAuth();
+
+      // 初始化文件上传
+      initFileUpload();
+    });
+
+    // ============ 认证相关 ============
+    async function checkAuth() {
+      if (!authToken) {
+        showGuestView();
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/verify`, {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          currentUser = data.user;
+          showLoggedInView();
+        } else {
+          logout();
+        }
+      } catch (err) {
+        console.error('Auth check failed:', err);
+        showGuestView();
+      }
     }
 
-    // Update usage display
-    document.getElementById('usageCount').textContent = usageCount;
+    function showGuestView() {
+      document.getElementById('guestTip').style.display = 'block';
+      document.getElementById('userBar').style.display = 'none';
+      document.getElementById('loginPrompt').style.display = 'none';
+      document.getElementById('inputSection').style.display = 'none';
+    }
 
-    // File Upload
-    const uploadArea = document.getElementById('uploadArea');
-    const fileInput = document.getElementById('fileInput');
-    const fileInfo = document.getElementById('fileInfo');
-    const fileName = document.getElementById('fileName');
-    const fileRemove = document.getElementById('fileRemove');
+    function showLoggedInView() {
+      document.getElementById('guestTip').style.display = 'none';
+      document.getElementById('userBar').style.display = 'flex';
+      document.getElementById('loginPrompt').style.display = 'none';
+      document.getElementById('inputSection').style.display = 'block';
 
-    uploadArea.addEventListener('click', () => fileInput.click());
+      // 更新用户信息
+      const nameEl = document.getElementById('userName');
+      const avatarEl = document.getElementById('userAvatar');
+      const vipBadge = document.getElementById('vipBadge');
 
-    uploadArea.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      uploadArea.classList.add('dragover');
-    });
-
-    uploadArea.addEventListener('dragleave', () => {
-      uploadArea.classList.remove('dragover');
-    });
-
-    uploadArea.addEventListener('drop', (e) => {
-      e.preventDefault();
-      uploadArea.classList.remove('dragover');
-      if (e.dataTransfer.files.length) {
-        handleFileSelect(e.dataTransfer.files[0]);
+      nameEl.textContent = currentUser.nickname || '用户';
+      if (currentUser.avatar_url) {
+        avatarEl.innerHTML = `<img src="${currentUser.avatar_url}" alt="avatar">`;
+      } else {
+        avatarEl.textContent = (currentUser.nickname || 'U')[0].toUpperCase();
       }
-    });
 
-    fileInput.addEventListener('change', (e) => {
-      if (e.target.files.length) {
-        handleFileSelect(e.target.files[0]);
+      // 检查VIP
+      if (currentUser.vip_active) {
+        vipBadge.style.display = 'inline';
+      } else {
+        vipBadge.style.display = 'none';
       }
-    });
 
-    fileRemove.addEventListener('click', () => {
-      selectedFile = null;
-      fileInput.value = '';
-      fileInfo.classList.remove('show');
-    });
+      // 获取用户状态
+      fetchUserStatus();
+    }
+
+    async function fetchUserStatus() {
+      try {
+        const res = await fetch(`${API_BASE}/api/user/status`, {
+          headers: { 'Authorization': `Bearer ${authToken}` }
+        });
+        const data = await res.json();
+
+        const usageEl = document.getElementById('usageCount');
+        const usageDisplay = document.getElementById('usageDisplay');
+
+        usageEl.textContent = data.free_remain;
+        usageDisplay.textContent = data.free_remain;
+
+        if (data.free_remain <= 1) {
+          usageEl.classList.add('low');
+          usageDisplay.classList.add('low');
+        } else {
+          usageEl.classList.remove('low');
+          usageDisplay.classList.remove('low');
+        }
+      } catch (err) {
+        console.error('Fetch status failed:', err);
+      }
+    }
+
+    function logout() {
+      authToken = null;
+      currentUser = null;
+      localStorage.removeItem('resume_token');
+      showGuestView();
+    }
+
+    // ============ 登录弹窗 ============
+    async function showLoginModal() {
+      document.getElementById('loginModal').classList.add('show');
+      document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-secondary);">加载中...</div>';
+
+      try {
+        // 获取微信二维码URL
+        const res = await fetch(`${API_BASE}/api/auth/wechat/qr`);
+        const data = await res.json();
+
+        if (data.qrUrl) {
+          // 显示二维码图片（通过页面跳转实现扫码）
+          // 注意：微信OAuth需要在PC端扫码，移动端会自动跳转
+          document.getElementById('qrCode').innerHTML = `
+            <div style="padding: 40px 20px; text-align: center;">
+              <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 12px;">
+                请在PC端打开此页面
+              </div>
+              <div style="font-size: 12px; color: #999;">
+                或长按复制链接到浏览器打开
+              </div>
+              <div style="margin-top: 16px; font-size: 11px; color: var(--text-secondary); word-break: break-all; padding: 0 10px;">
+                ${data.qrUrl}
+              </div>
+            </div>
+          `;
+
+          // 轮询检查登录状态
+          pollLoginStatus();
+        }
+      } catch (err) {
+        document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; color: #EF4444;">加载失败，请刷新重试</div>';
+      }
+    }
+
+    let pollTimer = null;
+    function pollLoginStatus() {
+      // 简化版：提示用户在PC端扫码
+      // 实际生产环境需要WebSocket或长轮询
+      pollTimer = setTimeout(() => {
+        if (document.getElementById('loginModal').classList.contains('show')) {
+          pollLoginStatus();
+        }
+      }, 3000);
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.remove('show');
+      if (pollTimer) {
+        clearTimeout(pollTimer);
+      }
+    }
+
+    // ============ 支付弹窗 ============
+    function showPayModal() {
+      if (!authToken) {
+        showLoginModal();
+        return;
+      }
+      document.getElementById('payModal').classList.add('show');
+    }
+
+    function closePayModal() {
+      document.getElementById('payModal').classList.remove('show');
+    }
+
+    function selectPayOption(el) {
+      document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    async function startPay() {
+      try {
+        // 创建订单
+        const orderRes = await fetch(`${API_BASE}/api/order/create`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          }
+        });
+        const orderData = await orderRes.json();
+
+        if (!orderData.success) {
+          alert('创建订单失败');
+          return;
+        }
+
+        // 获取支付二维码
+        const payRes = await fetch(`${API_BASE}/api/pay/native`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ orderNo: orderData.orderNo })
+        });
+        const payData = await payRes.json();
+
+        if (payData.codeUrl) {
+          // 显示支付二维码
+          document.getElementById('payModal').innerHTML = `
+            <div class="modal-title">请扫码支付</div>
+            <div class="modal-desc">支付 ¥10 获得 3 次优化次数</div>
+            <div class="qr-container">
+              <div class="qr-code">
+                <img src="${payData.codeUrl}" alt="支付二维码">
+              </div>
+              <div class="qr-tip">支付完成后刷新页面查看结果</div>
+            </div>
+            <button class="btn btn-primary" onclick="location.reload()">
+              我已支付，刷新页面
+            </button>
+            <button class="modal-close" onclick="location.reload()">
+              关闭
+            </button>
+          `;
+        }
+      } catch (err) {
+        alert('支付创建失败，请重试');
+      }
+    }
+
+    // ============ 文件上传 ============
+    function initFileUpload() {
+      const uploadArea = document.getElementById('uploadArea');
+      const fileInput = document.getElementById('fileInput');
+      const fileInfo = document.getElementById('fileInfo');
+      const fileName = document.getElementById('fileName');
+      const fileRemove = document.getElementById('fileRemove');
+
+      uploadArea.addEventListener('click', () => fileInput.click());
+
+      uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+      });
+
+      uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+      });
+
+      uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+          handleFileSelect(e.dataTransfer.files[0]);
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+          handleFileSelect(e.target.files[0]);
+        }
+      });
+
+      fileRemove.addEventListener('click', () => {
+        selectedFile = null;
+        fileInput.value = '';
+        fileInfo.classList.remove('show');
+      });
+    }
 
     function handleFileSelect(file) {
-      const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf', 
-                           'application/msword', 
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf',
+                           'application/msword',
                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
       if (!allowedTypes.includes(file.type)) {
         showError('请上传图片、PDF或Word文件');
         return;
       }
       selectedFile = file;
-      fileName.textContent = file.name;
-      fileInfo.classList.add('show');
+      document.getElementById('fileName').textContent = file.name;
+      document.getElementById('fileInfo').classList.add('show');
       hideError();
     }
 
-    // Error handling
-    function showError(msg) {
+    // ============ 错误处理 ============
+    function showError(msg, isPay = false) {
       const errorEl = document.getElementById('errorMsg');
       errorEl.textContent = msg;
+      if (isPay) {
+        errorEl.classList.add('pay');
+      } else {
+        errorEl.classList.remove('pay');
+      }
       errorEl.classList.add('show');
     }
 
@@ -588,9 +1057,14 @@
       document.getElementById('errorMsg').classList.remove('show');
     }
 
-    // Submit
+    // ============ 提交 ============
     async function handleSubmit() {
       hideError();
+
+      if (!authToken) {
+        showLoginModal();
+        return;
+      }
 
       const jd = document.getElementById('jdInput').value.trim();
       const resumeText = document.getElementById('resumeInput').value.trim();
@@ -605,12 +1079,7 @@
         return;
       }
 
-      if (usageCount <= 0) {
-        showError('今日免费次数已用完，请明天再来或联系我们开通会员');
-        return;
-      }
-
-      // Show loading
+      // 显示loading
       document.getElementById('inputSection').style.display = 'none';
       document.getElementById('loading').classList.add('show');
 
@@ -622,23 +1091,31 @@
           formData.append('resumeFile', selectedFile);
         }
 
-        const response = await fetch('/api/optimize', {
+        const response = await fetch(`${API_BASE}/api/optimize`, {
           method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${authToken}`
+          },
           body: formData
         });
 
         const result = await response.json();
 
         if (!response.ok) {
+          if (result.needPay) {
+            showPayModal();
+            throw new Error(result.error);
+          }
           throw new Error(result.error || '优化失败，请重试');
         }
 
-        // Success - update usage
-        usageCount--;
-        localStorage.setItem('resume_usage', usageCount.toString());
-        document.getElementById('usageCount').textContent = usageCount;
+        // 成功 - 更新次数显示
+        if (result.remaining !== undefined) {
+          document.getElementById('usageCount').textContent = result.remaining;
+          document.getElementById('usageDisplay').textContent = result.remaining;
+        }
 
-        // Show result
+        // 显示结果
         showResult(result.data);
 
       } catch (error) {
@@ -652,17 +1129,13 @@
       document.getElementById('loading').classList.remove('show');
       document.getElementById('resultSection').classList.add('show');
 
-      // Score
       document.getElementById('scoreValue').textContent = data.score + '%';
 
-      // Keywords
       const keywordsHtml = data.keywords.map(k => `<span class="keyword">${k}</span>`).join('');
       document.getElementById('keywordsList').innerHTML = keywordsHtml;
 
-      // Optimized resume
       document.getElementById('optimizedResume').textContent = data.optimized;
 
-      // Suggestions
       const suggestionsHtml = data.suggestions.map(s => `
         <div class="suggestion-item">
           <span class="suggestion-icon">✓</span>
@@ -685,8 +1158,11 @@
       document.getElementById('jdInput').value = '';
       document.getElementById('resumeInput').value = '';
       selectedFile = null;
-      fileInput.value = '';
-      fileInfo.classList.remove('show');
+      document.getElementById('fileInput').value = '';
+      document.getElementById('fileInfo').classList.remove('show');
+
+      // 刷新用户状态
+      fetchUserStatus();
     }
   </script>
 </body>

@@ -1,7 +1,7 @@
 {
   "name": "resume-optimizer",
-  "version": "1.0.0",
-  "description": "AI简历优化工具",
+  "version": "2.0.0",
+  "description": "AI简历优化工具 - 带用户系统和微信登录",
   "main": "server.js",
   "type": "module",
   "scripts": {
@@ -11,6 +11,7 @@
   "dependencies": {
     "express": "^5.2.0",
     "multer": "^2.0.2",
-    "cors": "^2.8.5"
+    "cors": "^2.8.5",
+    "jsonwebtoken": "^9.0.2"
   }
 }
