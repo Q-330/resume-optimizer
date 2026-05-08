@@ -444,22 +444,31 @@
       width: 200px;
       height: 200px;
       margin: 0 auto;
-      background: #EEE;
+      background: white;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 8px;
+      padding: 8px;
     }
 
-    .qr-code img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+    .qr-code img, .qr-code canvas {
+      width: 100% !important;
+      height: 100% !important;
     }
 
     .qr-tip {
       font-size: 12px;
       color: var(--text-secondary);
+      margin-top: 12px;
+    }
+
+    .mobile-login-tip {
+      background: rgba(7, 193, 96, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      color: #07C160;
       margin-top: 12px;
     }
 
@@ -546,6 +555,7 @@
       margin-bottom: 24px;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 </head>
 <body>
   <div class="container">
@@ -865,49 +875,74 @@
     }
 
     // ============ 登录弹窗 ============
+    function isMobile() {
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    }
+
     async function showLoginModal() {
       document.getElementById('loginModal').classList.add('show');
-      document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-secondary);">加载中...</div>';
+      document.getElementById('qrCode').innerHTML = '<div style="padding: 20px;">加载中...</div>';
 
       try {
-        // 获取微信二维码URL
         const res = await fetch(`${API_BASE}/api/auth/wechat/qr`);
         const data = await res.json();
 
-        if (data.qrUrl) {
-          // 显示二维码图片（通过页面跳转实现扫码）
-          // 注意：微信OAuth需要在PC端扫码，移动端会自动跳转
-          document.getElementById('qrCode').innerHTML = `
-            <div style="padding: 40px 20px; text-align: center;">
-              <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 12px;">
-                请在PC端打开此页面
-              </div>
-              <div style="font-size: 12px; color: #999;">
-                或长按复制链接到浏览器打开
-              </div>
-              <div style="margin-top: 16px; font-size: 11px; color: var(--text-secondary); word-break: break-all; padding: 0 10px;">
-                ${data.qrUrl}
-              </div>
-            </div>
-          `;
-
-          // 轮询检查登录状态
-          pollLoginStatus();
+        if (!data.qrUrl) {
+          document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; color: #EF4444;">获取登录链接失败</div>';
+          return;
         }
+
+        // 手机端：直接跳转微信授权（不用扫码）
+        if (isMobile()) {
+          window.location.href = data.qrUrl;
+          return;
+        }
+
+        // PC端：显示二维码
+        document.getElementById('qrCode').innerHTML = '';
+        QRCode.toCanvas(document.getElementById('qrCode'), data.qrUrl, {
+          width: 180,
+          margin: 1,
+          color: { dark: '#000000', light: '#FFFFFF' }
+        }, (err) => {
+          if (err) {
+            document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; color: #EF4444;">生成二维码失败</div>';
+          }
+        });
+
+        // 显示提示
+        const tipEl = document.createElement('div');
+        tipEl.className = 'qr-tip';
+        tipEl.textContent = '打开微信 → 扫一扫 → 确认登录';
+        document.querySelector('#loginModal .qr-container').appendChild(tipEl);
+
+        // 轮询登录状态
+        pollLoginStatus(data.state);
       } catch (err) {
         document.getElementById('qrCode').innerHTML = '<div style="padding: 20px; color: #EF4444;">加载失败，请刷新重试</div>';
       }
     }
 
     let pollTimer = null;
-    function pollLoginStatus() {
-      // 简化版：提示用户在PC端扫码
-      // 实际生产环境需要WebSocket或长轮询
-      pollTimer = setTimeout(() => {
-        if (document.getElementById('loginModal').classList.contains('show')) {
-          pollLoginStatus();
+    function pollLoginStatus(state) {
+      if (!document.getElementById('loginModal').classList.contains('show')) return;
+
+      // 检查URL是否已经有token（微信回调后redirect到本页）
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('wechat_success') === 'true') {
+        const token = params.get('token');
+        if (token) {
+          authToken = token;
+          localStorage.setItem('resume_token', token);
+          window.history.replaceState({}, '', window.location.pathname);
+          closeLoginModal();
+          checkAuth();
         }
-      }, 3000);
+        return;
+      }
+
+      // 继续轮询
+      pollTimer = setTimeout(() => pollLoginStatus(state), 2000);
     }
 
     function closeLoginModal() {
