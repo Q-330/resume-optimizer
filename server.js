@@ -14,10 +14,10 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // ============ 配置加载 ============
-let DEEPEK_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY;
+let DEEPSEEK_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY;
 let WECHAT_APP_ID, WECHAT_APP_SECRET;
-const DEEPEK_BASE_URL = 'https://api.deepseek.com';
-const DEEPEK_MODEL = process.env.DEEPEK_MODEL || 'deepseek-chat';
+const DEEPSEEK_BASE_URL = 'https://api.deepseek.com';
+const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
 const JWT_SECRET = process.env.JWT_SECRET || 'your-jwt-secret-change-in-production';
 
 // 加载 .env 文件
@@ -35,7 +35,7 @@ function loadEnv() {
       }
     }
   });
-  DEEPEK_API_KEY = process.env.DEEPEK_API_KEY;
+  DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
   SUPABASE_URL = process.env.SUPABASE_URL;
   SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
   SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -96,7 +96,7 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     supabaseConfigured: !!(SUPABASE_URL && SUPABASE_ANON_KEY),
     wechatConfigured: !!(WECHAT_APP_ID && WECHAT_APP_SECRET),
-    deepseekConfigured: !!DEEPEK_API_KEY
+    deepseekConfigured: !!DEEPSEEK_API_KEY
   });
 });
 
@@ -444,17 +444,17 @@ app.post('/api/optimize', authMiddleware, upload.single('resumeFile'), async (re
 
     // 3. 调用DeepSeek
     let result;
-    if (!DEEPEK_API_KEY) {
+    if (!DEEPSEEK_API_KEY) {
       result = generateMockResult(jd, resumeContent);
     } else {
-      const response = await fetch(`${DEEPEK_BASE_URL}/chat/completions`, {
+      const response = await fetch(`${DEEPSEEK_BASE_URL}/chat/completions`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${DEEPEK_API_KEY}`
+          'Authorization': `Bearer ${DEEPSEEK_API_KEY}`
         },
         body: JSON.stringify({
-          model: DEEPEK_MODEL,
+          model: DEEPSEEK_MODEL,
           messages: [
             { role: 'system', content: OPTIMIZE_PROMPT },
             { role: 'user', content: `## 目标岗位JD\n${jd}\n\n## 用户简历\n${resumeContent}` }
@@ -636,7 +636,7 @@ app.listen(PORT, () => {
 ║  状态配置:                                   ║
 ║    Supabase: ${SUPABASE_URL ? '✓ 已配置' : '✗ 未配置'}            ║
 ║    微信登录: ${WECHAT_APP_ID ? '✓ 已配置' : '✗ 未配置'}            ║
-║    DeepSeek: ${DEEPEK_API_KEY ? '✓ 已配置' : '✗ 未配置'}            ║
+║    DeepSeek: ${DEEPSEEK_API_KEY ? '✓ 已配置' : '✗ 未配置'}            ║
 ╚════════════════════════════════════════════╝
   `);
 });
